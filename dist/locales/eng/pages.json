@@ -59,6 +59,7 @@
         "card_title": "Contact Information",
         "address": "44A Amir Temur Street, Andijan City, Andijan Region, Republic of Uzbekistan",
         "form": {
+            "title": "To get in touch with us, please fill out the form below",
             "label_name": "Full Name *",
             "placeholder_name": "First, last, and middle name",
             "label_email": "E-mail",

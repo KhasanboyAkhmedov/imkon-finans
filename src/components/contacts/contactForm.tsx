@@ -57,6 +57,8 @@ const ContactForm = () => {
       {contextHolder}
       <div className="contacts-form-container">
         <form className="contacts-form" onSubmit={handleSubmit}>
+          <h2 className="contacts-form-title">{t('form.title')}</h2>
+
           <div className="input-group">
             <label>{t('form.label_name')}</label>
             <input

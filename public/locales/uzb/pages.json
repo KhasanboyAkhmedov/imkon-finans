@@ -59,6 +59,7 @@
         "card_title": "Aloqa ma'lumotlari",
         "address": "O’zbekiston Respublikasi, Andijon viloyati, Andijon shahri, Amir Temur ko’chasi, 44A-uy",
         "form": {
+            "title": "Biz bilan bog'lanish uchun quyidagi ma'lumotlar so'rovnomasini to'ldiring",
             "label_name": "F.I.Sh. *",
             "placeholder_name": "Familiya, ism, sharif",
             "label_email": "E-mail",

@@ -16,6 +16,14 @@
     gap: 15px;
 }
 
+.contacts-form-title {
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: calc((18px * var(--scale-factor)) + var(--user-font-modifier));
+  line-height: 1.4;
+  color: #231F20;
+}
+
 .input-group {
   display: flex;
   flex-direction: column;
