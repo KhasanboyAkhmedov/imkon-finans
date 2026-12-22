@@ -2,14 +2,23 @@ import { HiOutlineBadgeCheck } from "react-icons/hi"
 import './our-services.css';
 import OurServicesTab from "../../components/our-services/ourServicesTab";
 import { useTranslation } from "react-i18next";
+import { useLanguage } from "../../hooks/useLanguage";
+import { pick, useServicesPage } from "../../hooks/useServicesPage";
 
 const OurServices = () => {
   const { t } = useTranslation('pages', { keyPrefix: 'services' });
-  const localizedWhatWeDo = t('what_we_do', { returnObjects: true }) as string[];
+  const { lang } = useLanguage();
+  const page = useServicesPage();
+
+  const title = page ? pick(page.title, lang) : t('title');
+  const localizedWhatWeDo: string[] = page
+    ? page.cards.map((c) => pick(c, lang)).filter(Boolean)
+    : (t('what_we_do', { returnObjects: true }) as string[]);
+
   return (
     <section className="our-services-section container">
       <div className="our-services-container container">
-        <h2 className="section-title">{t('title')}</h2>
+        <h2 className="section-title">{title}</h2>
         <div className="our-services-grid">
           {Array.isArray(localizedWhatWeDo) && localizedWhatWeDo.map((item, index) => (
             <div key={index} className="our-service-card">
@@ -20,7 +29,7 @@ const OurServices = () => {
         </div>
       </div>
 
-      <OurServicesTab />
+      <OurServicesTab page={page} />
     </section>
   )
 }

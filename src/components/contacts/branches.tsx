@@ -5,7 +5,7 @@ import { type Branch } from './branches.data';
 import { Map, Placemark, YMaps, ZoomControl } from '@pbe/react-yandex-maps';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useTranslation } from 'react-i18next';
-import { LuClock10 } from 'react-icons/lu';
+import { LuClock10, LuMapPin } from 'react-icons/lu';
 import { Skeleton } from 'antd';
 
 const Branches = () => {
@@ -118,6 +118,12 @@ const Branches = () => {
                                     </div>
                                 ))}
                             </div>
+                            {(branch.address?.[lang as keyof typeof branch.address] || branch.address?.uzb) && (
+                                <div className="branch-address">
+                                    <LuMapPin className="branch-address-icon" />
+                                    <span>{branch.address?.[lang as keyof typeof branch.address] || branch.address?.uzb}</span>
+                                </div>
+                            )}
                             {branch.workingDays && (
                                 <div className="branch-info-footer">
                                     <div className="info-row">

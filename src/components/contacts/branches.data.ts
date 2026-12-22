@@ -12,6 +12,11 @@ export interface Branch {
     rus: string;
     eng: string;
   },
+  address?: {
+    uzb: string;
+    rus: string;
+    eng: string;
+  };
   workingHours?: string;
   coordinates?: [string, string];
 }
